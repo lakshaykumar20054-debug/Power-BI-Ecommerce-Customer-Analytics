@@ -39,3 +39,8 @@ A reusable Power Query M script is included at [PowerQuery/TransformData.pq](Pow
 
 ## Report file status
 This repository contains the sample data, reusable query, and project guidance. The HTML/CSS page is a portfolio preview, not an interactive Power BI report. A native PBIX report still needs to be assembled and saved in Power BI Desktop using the included assets.
+
+
+
+## Genuine public dataset (UCI Online Retail)
+Use `data/online_retail_sample_1000.csv` (1,000 source rows) for this analysis. The earlier `ecommerce_orders.csv` was a synthetic demo dataset and must not be described as real. Source, licence, attribution and sample scope are in `DATA_SOURCE.md`. The source has invoice, product, quantity, date, price, customer ID and country fields; it does not contain payment method or customer demographic fields.
