@@ -1,2 +1,6 @@
-Total Records = COUNTROWS(Data)
-Unique IDs = DISTINCTCOUNT(Data[Order_ID])
+Orders = DISTINCTCOUNT(Data[Order_ID])
+Customers = DISTINCTCOUNT(Data[Customer_ID])
+Revenue = SUM(Data[Order_Value])
+Average Order Value = DIVIDE([Revenue], [Orders], 0)
+Returned Orders = CALCULATE([Orders], Data[Returned] = "Yes")
+Return Rate = DIVIDE([Returned Orders], [Orders], 0)
