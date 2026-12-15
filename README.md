@@ -1,27 +1,24 @@
 # E-Commerce Customer & Sales Analytics (Power BI)
 
-**Tools:** Power BI Desktop, Power Query, DAX, Python (data preparation).
+**Tools:** Power BI Desktop, Power Query, DAX, Python.
 
-## Dataset and provenance
-This project uses the **UCI Online Retail** dataset (541,909 transaction lines; 1 Dec 2010–9 Dec 2011), published by the UCI Machine Learning Repository under CC BY 4.0. DOI: https://doi.org/10.24432/C5BW33. The dataset represents a UK-based non-store online retailer.
+## Genuine dataset and provenance
+UCI Online Retail, 541,909 transaction lines (1 Dec 2010–9 Dec 2011), UCI Machine Learning Repository, CC BY 4.0. DOI: https://doi.org/10.24432/C5BW33.
 
-The small `ecommerce_orders.csv` in the repository is a **demo/template only**. It is not the UCI dataset and must not be used to report findings. Run `python prepare_data.py` to download the genuine UCI workbook and export `data/online_retail.csv`.
+The verified source CSV is generated as data/online_retail.csv by prepare_data.py and published by GitHub Actions. The small ecommerce_orders.csv is demo/template data only; do not use it for findings.
 
-## Prepare data
-```bash
-python -m pip install -r requirements.txt
-python prepare_data.py
-``
+## Prepare / refresh
+Install requirements with python -m pip install -r requirements.txt, then run python prepare_data.py.
+Import data/online_retail.csv in Power BI and name the table Retail. The Power Query and DAX starter files are in this repository.
 
-In Power BI Desktop, use `PowerQuery/LoadOnlineRetail.pq` (edit the local file path first) or import `data/online_retail.csv`. Use `Retail` as the table name for the measures in `measures.dax`.
+## Report pages
+1. Executive overview — sales, orders, customers and units.
+2. Sales trends — monthly revenue and order patterns.
+3. Product and country — top products and geographic mix.
+4. Returns and quality — cancellations, missing customer IDs and non-positive lines.
 
-## Analysis
-- Revenue by month, country and product
-- Orders and identified customers
-- Units sold and average order value
-- Cancellation monitoring and data quality
+## Metric integrity
+Revenue = Quantity × UnitPrice. This source has no cost field, so revenue is not profit. CustomerID is pseudonymous; report aggregate patterns only.
 
-**Important:** Revenue is not profit. The source does not contain product cost. CustomerID is pseudonymous; only aggregate analysis should be performed.
-
-## Report status
-The repository contains data preparation code, Power Query, DAX and a report design guide. A native `.pbix` file and verified Power BI screenshots are **not included yet**; create and save the report in Power BI Desktop after loading the source data.
+## Delivery status
+The source data pipeline, CSV, Power Query and DAX are provided. A native PBIX report must still be assembled and saved in Power BI Desktop; no unverified PBIX is claimed.
