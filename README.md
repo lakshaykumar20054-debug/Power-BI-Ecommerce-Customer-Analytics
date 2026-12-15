@@ -1,12 +1,11 @@
 # E-Commerce Customer & Sales Analytics (Power BI)
 
-## Dataset source
-UCI Online Retail: https://archive.ics.uci.edu/dataset/352/online+retail
+**Tools:** Power BI Desktop, Power Query and DAX.
 
-The dataset has 541,909 transaction lines from a UK retailer, Dec 2010–Dec 2011, CC BY 4.0. It contains no product cost; revenue is not profit.
+**Dataset:** UCI Online Retail: https://archive.ics.uci.edu/dataset/352/online+retail. It contains 541,909 historical transaction lines from a UK retailer (Dec 2010–Dec 2011), CC BY 4.0. Citation: Chen (2015), DOI 10.24432/C5BW33.
 
-## Project workflow
-See the reproducible analysis artifact in project_artifacts/Ecommerce_Sales_Measures.dax. Download the source dataset from the provider before running/importing it. Keep the original source citation and license with any derived work.
+**Objective:** Analyze revenue, order trends, customer activity, product performance and country mix. Revenue is not profit because the source has no product cost.
 
-## Current delivery status
-The README and project artifact are being added to this repository. Binary workbook/dashboard files and verified screenshots are not claimed as complete unless they are present in the repository.
+**DAX:** See project_artifacts/Ecommerce_Sales_Measures.dax. Suggested pages: Executive Overview, Monthly Trends, Product Performance and Country Analysis.
+
+**Status:** DAX starter measures are added. A finished PBIX and verified screenshots are not yet included.
