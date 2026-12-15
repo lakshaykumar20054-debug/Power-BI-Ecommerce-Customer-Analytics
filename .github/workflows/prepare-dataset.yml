@@ -1,0 +1,33 @@
+name: Prepare UCI Online Retail dataset
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install data preparation dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Download official UCI workbook and export CSV
+        run: python prepare_data.py
+      - name: Verify exported source dimensions
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          df = pd.read_csv("data/online_retail.csv")
+          assert len(df) == 541909, f"Expected 541,909 source rows; got {len(df):,}"
+          print(f"Verified {len(df):,} rows and {len(df.columns)} columns")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uci-online-retail-csv
+          path: data/online_retail.csv
