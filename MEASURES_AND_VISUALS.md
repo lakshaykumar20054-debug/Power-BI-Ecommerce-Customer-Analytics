@@ -1,16 +1,14 @@
-# E-Commerce Customer Analytics — Power BI Build Guide
+# E-Commerce Customer & Sales Analytics — Power BI Build Guide
 
-Import `ecommerce_orders.csv` and name the table `Data`. Load `PowerQuery/TransformData.pq` for type conversion and text cleanup. Create the measures in `measures.dax`.
+Run `python prepare_data.py` to download the official UCI Online Retail workbook and create `data/online_retail.csv`. The small root `ecommerce_orders.csv` is a synthetic template only and must not be used for findings.
+
+In Power BI Desktop, use `PowerQuery/LoadOnlineRetail.pq` after changing the local path, or import `data/online_retail.csv`. Name the table `Retail` and create measures from `measures.dax`.
 
 ## Suggested report pages
-1. **Sales Overview:** Orders, Customers, Revenue and Average Order Value.
-2. **Customer Segments:** Orders and revenue by Segment; customer counts by segment.
-3. **Product & Returns:** Revenue by Category, returned orders and Return Rate.
+1. **Executive Overview:** Net Sales, Order Count, Identified Customers, Average Order Value.
+2. **Monthly Trends:** Net sales and order count by month.
+3. **Product Performance:** Revenue and units by product description/stock code.
+4. **Country Analysis:** Revenue and orders by country.
 
-## Visuals and slicers
-Use KPI cards, a monthly revenue line chart, category bar chart, segment donut chart and a detail table. Add slicers for Order_Date, Segment, Category and Payment_Method.
-
-## Validation
-Confirm Returned values are coded as Yes/No. Check that Order_Value is numeric/currency and Order_Date is a date. Use a dedicated Date table if adding time-intelligence measures.
-
-The dataset is synthetic. The HTML/CSS page is a portfolio preview, not a native interactive Power BI report; save the finished PBIX from Power BI Desktop.
+## Filters and validation
+Add date, country and product slicers. Exclude cancellations and non-positive sales lines from positive sales measures, but keep them visible in data-quality checks. Revenue is not profit because the source contains no product-cost field. CustomerID is pseudonymous; report only aggregates.
