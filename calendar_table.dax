@@ -1,0 +1,19 @@
+// Create this as a calculated table in Power BI after loading Retail.
+Calendar =
+ADDCOLUMNS(
+    CALENDAR(DATE(2010, 12, 1), DATE(2011, 12, 9)),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Year Month", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Weekday", FORMAT([Date], "DDD"),
+    "Weekday Number", WEEKDAY([Date], 2)
+)
+
+// After creating Calendar:
+// 1. Mark Calendar as the date table using Calendar[Date].
+// 2. Create a one-to-many relationship Calendar[Date] -> Retail[InvoiceDate Date].
+//    If Retail[InvoiceDate] includes time, first create a date-only column:
+//    Invoice Date = DATE(YEAR(Retail[InvoiceDate]), MONTH(Retail[InvoiceDate]), DAY(Retail[InvoiceDate]))
+// 3. Sort Calendar[Month] by Calendar[Month Number] and Calendar[Year Month] by Calendar[Date].
