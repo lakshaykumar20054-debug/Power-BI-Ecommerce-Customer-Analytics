@@ -1,0 +1,11 @@
+// Expected fact table: Retail
+Net Sales = CALCULATE(SUMX(Retail, Retail[Quantity] * Retail[UnitPrice]), LEFT(Retail[InvoiceNo],1) <> "C", Retail[Quantity] > 0, Retail[UnitPrice] > 0)
+Cancellation Value = CALCULATE(ABS(SUMX(Retail, Retail[Quantity] * Retail[UnitPrice])), LEFT(Retail[InvoiceNo],1) = "C")
+Order Count = CALCULATE(DISTINCTCOUNT(Retail[InvoiceNo]), LEFT(Retail[InvoiceNo],1) <> "C")
+Identified Customers = CALCULATE(DISTINCTCOUNT(Retail[CustomerID]), NOT(ISBLANK(Retail[CustomerID])))
+Units Sold = CALCULATE(SUM(Retail[Quantity]), LEFT(Retail[InvoiceNo],1) <> "C", Retail[Quantity] > 0)
+Average Order Value = DIVIDE([Net Sales], [Order Count], 0)
+
+// Create a Date table and relate it to Retail[InvoiceDate].
+// Pages: Executive Overview, Monthly Trends, Product Performance, Country Analysis.
+// Do not label Net Sales as profit; the source has no cost column.
