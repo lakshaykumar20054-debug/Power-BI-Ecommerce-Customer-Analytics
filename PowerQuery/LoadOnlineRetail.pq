@@ -2,7 +2,7 @@
 // Replace the placeholder path with the absolute path to your local file.
 let
     Source = Csv.Document(
-        File.Contents("C:\\REPLACE\\WITH\\REPOSITORY\\data\\online_retail.csv"),
+        File.Contents("C:\REPLACE\WITH\REPOSITORY\data\online_retail.csv"),
         [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
     ),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
