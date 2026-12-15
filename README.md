@@ -32,3 +32,10 @@ Open [the project page](index.html) to view the responsive HTML/CSS project over
 
 ## Author
 Lakshay Kumar · [GitHub](https://github.com/lakshaykumar20054-debug) · [Portfolio](https://lakshaykumar20054-debug.github.io/)
+
+
+## Power Query setup
+A reusable Power Query M script is included at [PowerQuery/TransformData.pq](PowerQuery/TransformData.pq). In Power BI Desktop, choose **Home → New Source → Blank Query → Advanced Editor**, paste the script, and select **Done**. The query reads the sample CSV from this public GitHub repository and applies basic text cleanup and data types. Refresh requires an internet connection.
+
+## Report file status
+This repository contains the sample data, reusable query, and project guidance. The HTML/CSS page is a portfolio preview, not an interactive Power BI report. A native PBIX report still needs to be assembled and saved in Power BI Desktop using the included assets.
