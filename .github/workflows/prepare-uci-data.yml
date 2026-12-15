@@ -1,0 +1,42 @@
+name: Prepare genuine UCI Online Retail data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "prepare_data.py"
+      - "requirements.txt"
+      - ".github/workflows/prepare-uci-data.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Download and validate official UCI dataset
+        run: python prepare_data.py
+      - name: Publish validated source CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/online_retail.csv
+          git diff --cached --quiet || (git commit -m "Publish validated UCI Online Retail CSV" && git push)
+      - name: Upload dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uci-online-retail-csv
+          path: data/online_retail.csv
+          retention-days: 90
