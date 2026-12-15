@@ -1,23 +1,21 @@
 # Power BI build guide — E-Commerce Customer Analytics
 
 ## Source
-UCI Online Retail (ID 352), CC BY 4.0: https://archive.ics.uci.edu/dataset/352/online+retail (DOI: https://doi.org/10.24432/C5BW33). Use the full source workbook. It contains historical invoice lines from 2010–2011.
+Use the full UCI Online Retail dataset (541,909 historical invoice lines, 2010–2011), CC BY 4.0. DOI: https://doi.org/10.24432/C5BW33. Run `python prepare_data.py` to download the official workbook and create `data/online_retail.csv`. The tracked `ecommerce_orders.csv` is only a synthetic demo template.
 
-## Power Query steps
-1. Get Data > Excel > Online Retail.xlsx > Online Retail sheet.
-2. Set InvoiceDate Date/Time; Quantity Whole Number; UnitPrice Decimal Number; CustomerID Whole Number (nullable).
-3. Add Revenue = Quantity * UnitPrice.
-4. Duplicate/reference the raw query. Filter cancelled InvoiceNo values beginning C, Quantity <= 0, UnitPrice <= 0 and invalid dates out of the Sales query.
-5. Keep null CustomerID sales for revenue totals; customer measures count nonblank IDs only.
-6. Create a calendar table and relate Calendar[Date] to Sales[InvoiceDate] (date-only key).
+## Power Query
+1. Run the preparation script and open Power BI Desktop.
+2. Use `PowerQuery/LoadOnlineRetail.pq`; replace the local file path, or import `data/online_retail.csv`.
+3. Name the loaded table `Retail`; retain original field names (InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country).
+4. Set InvoiceDate to Date/Time, Quantity to Whole Number, UnitPrice to Decimal Number and CustomerID to Text/nullable.
+5. Create a date-only calendar relationship to InvoiceDate if you add a Calendar table.
 
-## DAX starter
-See measures.dax. Confirm table/column names before pasting.
-## Report pages
-Overview: Revenue, Orders, Identified Customers, Units, Average Order Value and monthly trend.
-Products: Top products by revenue/units.
-Customers: repeat customers and customer-level revenue.
-Geography: country revenue and order counts.
+## DAX and report pages
+Use `measures.dax` with the table named `Retail`.
+- Overview: Net Sales, Order Count, Identified Customers, Units Sold and Average Order Value.
+- Trends: monthly net sales and order counts.
+- Products: top products by net sales and units.
+- Geography: country net sales and orders.
 
-**Metric caveat:** Revenue is Quantity × UnitPrice. The source has no cost field; do not label revenue as profit.
-**Delivery status:** This repository contains the dataset guidance and starter assets. A native .pbix still must be assembled, saved and visually tested in Power BI Desktop.
+**Metric caveat:** Revenue is Quantity × UnitPrice. The source has no cost field; do not label revenue as profit. Cancellations and non-positive lines are excluded from positive sales measures.
+**Delivery status:** Starter files are committed. A native .pbix still must be assembled and visually tested in Power BI Desktop.
