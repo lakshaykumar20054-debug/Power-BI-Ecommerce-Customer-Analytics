@@ -1,0 +1,2 @@
+Total Records = COUNTROWS(Data)
+Unique IDs = DISTINCTCOUNT(Data[Order_ID])
