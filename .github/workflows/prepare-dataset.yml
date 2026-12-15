@@ -7,11 +7,16 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   prepare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -27,6 +32,12 @@ jobs:
           assert len(df) == 541909, f"Expected 541,909 source rows; got {len(df):,}"
           print(f"Verified {len(df):,} rows and {len(df.columns)} columns")
           PY
+      - name: Publish import-ready CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/online_retail.csv
+          git diff --cached --quiet || (git commit -m "Publish verified UCI Online Retail CSV" && git push)
       - uses: actions/upload-artifact@v4
         with:
           name: uci-online-retail-csv
