@@ -1,6 +1,18 @@
-Orders = DISTINCTCOUNT(Data[Order_ID])
-Customers = DISTINCTCOUNT(Data[Customer_ID])
-Revenue = SUM(Data[Order_Value])
-Average Order Value = DIVIDE([Revenue], [Orders], 0)
-Returned Orders = CALCULATE([Orders], Data[Returned] = "Yes")
-Return Rate = DIVIDE([Returned Orders], [Orders], 0)
+// Table name: Retail. Revenue is not profit; no cost field exists.
+Net Sales =
+CALCULATE(
+    SUMX(Retail, Retail[Quantity] * Retail[UnitPrice]),
+    FILTER(Retail, LEFT(Retail[InvoiceNo], 1) <> "C" && Retail[Quantity] > 0 && Retail[UnitPrice] > 0)
+)
+Cancellation Value =
+CALCULATE(
+    ABS(SUMX(Retail, Retail[Quantity] * Retail[UnitPrice])),
+    FILTER(Retail, LEFT(Retail[InvoiceNo], 1) = "C")
+)
+Order Count =
+CALCULATE(DISTINCTCOUNT(Retail[InvoiceNo]), FILTER(Retail, LEFT(Retail[InvoiceNo], 1) <> "C"))
+Identified Customers =
+CALCULATE(DISTINCTCOUNT(Retail[CustomerID]), FILTER(Retail, NOT(ISBLANK(Retail[CustomerID]))))
+Units Sold =
+CALCULATE(SUM(Retail[Quantity]), FILTER(Retail, LEFT(Retail[InvoiceNo], 1) <> "C" && Retail[Quantity] > 0))
+Average Order Value = DIVIDE([Net Sales], [Order Count], 0)
