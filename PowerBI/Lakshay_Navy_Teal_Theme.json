@@ -1,0 +1,26 @@
+{
+  "name": "Lakshay Premium Navy Teal",
+  "dataColors": ["#19C6B4", "#4F8CFF", "#F5B942", "#F47778", "#9B8AFB", "#5CC8A1"],
+  "background": "#0B1220",
+  "foreground": "#E8EEF7",
+  "tableAccent": "#19C6B4",
+  "visualStyles": {
+    "*": {
+      "*": [
+        {
+          "title": [{ "show": true, "fontColor": { "solid": { "color": "#E8EEF7" } }, "fontSize": 12, "fontFamily": "Segoe UI Semibold" }],
+          "background": [{ "show": true, "color": { "solid": { "color": "#111C2E" } }, "transparency": 0 }],
+          "border": [{ "show": true, "color": { "solid": { "color": "#263B52" } }, "radius": 8 }],
+          "visualHeader": [{ "show": true, "foreground": { "solid": { "color": "#A8B7CA" } } }]
+        }
+      ]
+    },
+    "page": {
+      "*": [
+        {
+          "background": [{ "color": { "solid": { "color": "#0B1220" } }, "transparency": 0 }]
+        }
+      ]
+    }
+  }
+}
