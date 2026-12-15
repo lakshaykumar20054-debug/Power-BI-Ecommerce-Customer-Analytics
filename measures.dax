@@ -1,18 +1,65 @@
-// Table name: Retail. Revenue is not profit; no cost field exists.
+// Table name: Retail. Net Sales is not profit; no cost field exists.
 Net Sales =
 CALCULATE(
     SUMX(Retail, Retail[Quantity] * Retail[UnitPrice]),
-    FILTER(Retail, LEFT(Retail[InvoiceNo], 1) <> "C" && Retail[Quantity] > 0 && Retail[UnitPrice] > 0)
+    FILTER(
+        Retail,
+        LEFT(Retail[InvoiceNo], 1) <> "C"
+            && Retail[Quantity] > 0
+            && Retail[UnitPrice] > 0
+    )
 )
+
+Order Count =
+CALCULATE(
+    DISTINCTCOUNT(Retail[InvoiceNo]),
+    FILTER(
+        Retail,
+        LEFT(Retail[InvoiceNo], 1) <> "C"
+            && Retail[Quantity] > 0
+            && Retail[UnitPrice] > 0
+    )
+)
+
+Identified Customers =
+CALCULATE(
+    DISTINCTCOUNT(Retail[CustomerID]),
+    FILTER(
+        Retail,
+        LEFT(Retail[InvoiceNo], 1) <> "C"
+            && Retail[Quantity] > 0
+            && Retail[UnitPrice] > 0
+            && NOT(ISBLANK(Retail[CustomerID]))
+    )
+)
+
+Units Sold =
+CALCULATE(
+    SUM(Retail[Quantity]),
+    FILTER(
+        Retail,
+        LEFT(Retail[InvoiceNo], 1) <> "C"
+            && Retail[Quantity] > 0
+            && Retail[UnitPrice] > 0
+    )
+)
+
+Average Order Value = DIVIDE([Net Sales], [Order Count], 0)
+
+Cancellation Invoice Count =
+CALCULATE(
+    DISTINCTCOUNT(Retail[InvoiceNo]),
+    FILTER(Retail, LEFT(Retail[InvoiceNo], 1) = "C")
+)
+
 Cancellation Value =
 CALCULATE(
     ABS(SUMX(Retail, Retail[Quantity] * Retail[UnitPrice])),
     FILTER(Retail, LEFT(Retail[InvoiceNo], 1) = "C")
 )
-Order Count =
-CALCULATE(DISTINCTCOUNT(Retail[InvoiceNo]), FILTER(Retail, LEFT(Retail[InvoiceNo], 1) <> "C"))
-Identified Customers =
-CALCULATE(DISTINCTCOUNT(Retail[CustomerID]), FILTER(Retail, NOT(ISBLANK(Retail[CustomerID]))))
-Units Sold =
-CALCULATE(SUM(Retail[Quantity]), FILTER(Retail, LEFT(Retail[InvoiceNo], 1) <> "C" && Retail[Quantity] > 0))
-Average Order Value = DIVIDE([Net Sales], [Order Count], 0)
+
+Rows With Missing Customer =
+CALCULATE(
+    COUNTROWS(Retail),
+    FILTER(Retail, ISBLANK(Retail[CustomerID]))
+)
